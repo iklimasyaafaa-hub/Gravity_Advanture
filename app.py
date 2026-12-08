@@ -289,17 +289,47 @@ p, span, label, div {
 /* Perbaiki kontras daftar opsi dropdown (Guru / Siswa) agar gelap & teks putih jelas terbaca */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
 ul[role="listbox"],
 ul[data-baseweb="menu"] {
     background-color: #0f172a !important;
-    border: 1px solid rgba(125, 211, 252, 0.45) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(125, 211, 252, 0.5) !important;
     border-radius: 10px !important;
 }
 
 li[role="option"],
+li[role="option"] *,
 ul[role="listbox"] li,
-ul[data-baseweb="menu"] li {
+ul[role="listbox"] li *,
+div[data-baseweb="menu"] li,
+div[data-baseweb="menu"] li * {
     background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+li[role="option"]:hover,
+li[role="option"]:hover *,
+li[role="option"][aria-selected="true"],
+li[role="option"][aria-selected="true"] *,
+ul[role="listbox"] li:hover,
+ul[role="listbox"] li:hover * {
+    background-color: #1e3a8a !important;
+    color: #7dd3fc !important;
+}
+
+/* Perbaiki kontras kotak notifikasi st.success, st.error, st.warning, st.info (termasuk feedback misi planet) */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div {
+    background-color: #0f172a !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #38bdf8 !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] strong {
     color: #f8fafc !important;
 }
 
@@ -1930,13 +1960,30 @@ elif st.session_state.halaman == "misi_explorer":
         with col_btn_misi:
             if st.button(f"⭐ Kirim Laporan Misi {planet_pilihan}", key=f"submit_misi_{planet_pilihan}", use_container_width=True):
                 if jawaban_misi is None:
-                    st.warning("Pilih salah satu jawaban terlebih dahulu sebelum mengirim laporan misi!")
+                    st.markdown(
+                        '<div class="calc-panel" style="border:1.5px solid #fbbf24; background:#1e293b; color:#fde047; margin-top:10px;">'
+                        '⚠️ <b>Pilih salah satu jawaban terlebih dahulu</b> sebelum mengirim laporan misi!'
+                        '</div>',
+                        unsafe_allow_html=True
+                    )
                 elif jawaban_misi == info["misi_jawaban"]:
                     st.session_state.misi_selesai.add(planet_pilihan)
                     st.balloons()
-                    st.success(f"🎉 **MISI BERHASIL! +1 Bintang (⭐) diraih!**\n\n{info['misi_penjelasan']}")
+                    st.markdown(
+                        f'<div class="calc-panel" style="border:2px solid #4ade80; background:#052e16; color:#f8fafc; margin-top:10px;">'
+                        f'<div style="color:#4ade80; font-weight:800; font-size:1.05rem; margin-bottom:4px;">🎉 MISI BERHASIL! +1 Bintang (⭐) diraih!</div>'
+                        f'<div style="color:#f8fafc;">{info["misi_penjelasan"]}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
                 else:
-                    st.error("❌ **Jawaban belum tepat.** Coba gunakan kalkulator simulasi di atas untuk menghitung ulang, lalu coba lagi!")
+                    st.markdown(
+                        '<div class="calc-panel" style="border:2px solid #f87171; background:#450a0a; color:#f8fafc; margin-top:10px;">'
+                        '<div style="color:#fca5a5; font-weight:800; font-size:1.05rem; margin-bottom:4px;">❌ Jawaban belum tepat.</div>'
+                        '<div style="color:#f8fafc;">Coba gunakan kalkulator simulasi di atas untuk menghitung ulang, lalu coba lagi!</div>'
+                        '</div>',
+                        unsafe_allow_html=True
+                    )
 
         indeks_sekarang = URUTAN_MISI.index(planet_pilihan)
         with col_btn_lanjut:
