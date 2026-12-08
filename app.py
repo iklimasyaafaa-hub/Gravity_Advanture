@@ -286,6 +286,43 @@ p, span, label, div {
     border-radius: 10px !important;
 }
 
+/* Perbaiki kontras daftar opsi dropdown (Guru / Siswa) agar gelap & teks putih jelas terbaca */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+ul[role="listbox"],
+ul[data-baseweb="menu"] {
+    background-color: #0f172a !important;
+    border: 1px solid rgba(125, 211, 252, 0.45) !important;
+    border-radius: 10px !important;
+}
+
+li[role="option"],
+ul[role="listbox"] li,
+ul[data-baseweb="menu"] li {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"],
+ul[role="listbox"] li:hover {
+    background-color: #1e3a8a !important;
+    color: #7dd3fc !important;
+}
+
+/* Perbaiki kontras kotak notifikasi st.success, st.error, st.warning, st.info (termasuk feedback misi planet) */
+[data-testid="stAlert"] {
+    background-color: rgba(15, 23, 42, 0.94) !important;
+    border-radius: 12px !important;
+    border-width: 1.5px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color: #f8fafc !important;
+}
+
 .stButton > button,
 [data-testid="stFormSubmitButton"] > button,
 .stDownloadButton > button {
